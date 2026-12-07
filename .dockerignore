@@ -1,0 +1,14 @@
+.gradle
+build
+bin
+.vscode
+.idea
+*.iml
+HELP.md
+docker-compose.yaml
+Dockerfile
+.dockerignore
+.git
+.env
+.env.*
+*.log

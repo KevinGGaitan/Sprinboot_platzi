@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    restart: unless-stopped
+    environment:
+      - 'POSTGRES_DB=platzi_play_db'
+      - 'POSTGRES_PASSWORD=${SPRING_DATASOURCE_PASSWORD:-local-dev-only}'
+      - 'POSTGRES_USER=kevin'
+    ports:
+      - '5432:5432'
+    volumes: 
+      - pgdata:/data/postgres
+
+volumes:
+  pgdata:

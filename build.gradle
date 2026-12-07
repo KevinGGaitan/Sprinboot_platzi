@@ -1,0 +1,57 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.2.0'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.platzi'
+version = '1.0.0'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	//langchain4j
+	implementation 'dev.langchain4j:langchain4j-open-ai-spring-boot4-starter:1.24.1-beta34'
+	implementation 'dev.langchain4j:langchain4j-spring-boot4-starter:1.24.1-beta34'
+	//jpa
+ 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'	
+
+	// MapStruct
+	implementation 'org.mapstruct:mapstruct:1.6.3'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'com.h2database:h2'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	//validacionde errores
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+	//documentacion
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+
+
+	// Docker
+	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
+	// postgres
+	runtimeOnly 'org.postgresql:postgresql'
+	
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+tasks.named('bootJar') {
+	archiveFileName = 'platzy_play.jar'
+}
